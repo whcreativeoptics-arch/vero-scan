@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B2A5B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VERO Scan">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>VERO Scan</title>
 <style>
   *{box-sizing:border-box}
@@ -61,7 +67,7 @@
     var code = String(raw || "").trim();
     if (code.length < 3) return;
     var now = Date.now();
-    if (last[code] && now - last[code] < 2500) return;       // نفس الكود ثابت قدام الكاميرا: ما يتكررش
+    if (last[code] && now - last[code] < 2500) return;
     last[code] = now;
     beep(); send(code);
     var e = log.filter(function (x) { return x.code === code; })[0];
@@ -124,6 +130,15 @@
   if (!window.opener) warn("الصفحة اتفتحت مباشرة: الأكواد هتظهر هنا بس. افتحها من زرار 📷 في الفاتورة علشان تتضاف تلقائيًا.");
   start();
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function (err) {
+      console.warn("Service worker registration failed:", err);
+    });
+  });
+}
 </script>
 </body>
 </html>
